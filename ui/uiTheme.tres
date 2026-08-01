@@ -1,0 +1,16 @@
+[gd_resource type="Theme" format=3 uid="uid://yi54fk71yq0r"]
+
+[ext_resource type="FontFile" uid="uid://b1fgngabhe66y" path="res://font/Hexafont.ttf" id="1_2vlra"]
+[ext_resource type="StyleBox" uid="uid://b38fmc58wel68" path="res://ui/StyleBoxButtonHover.tres" id="2_xxhm2"]
+[ext_resource type="StyleBox" uid="uid://x58cjddew0sd" path="res://ui/StyleBoxButtonNormal.tres" id="3_gud00"]
+[ext_resource type="StyleBox" uid="uid://chkkwb6ofxyaf" path="res://ui/StyleBoxButtonPressed.tres" id="4_nr8t3"]
+
+[resource]
+Button/font_sizes/font_size = 13
+Button/fonts/font = ExtResource("1_2vlra")
+Button/styles/focus = ExtResource("2_xxhm2")
+Button/styles/hover = ExtResource("2_xxhm2")
+Button/styles/normal = ExtResource("3_gud00")
+Button/styles/pressed = ExtResource("4_nr8t3")
+Label/fonts/font = ExtResource("1_2vlra")
+Panel/styles/panel = ExtResource("4_nr8t3")

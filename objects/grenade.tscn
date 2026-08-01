@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://tw745am5fmf8"]
+
+[ext_resource type="Texture2D" uid="uid://t2t8einyu5y" path="res://sprites/tools/grenade.png" id="1_j5x8q"]
+[ext_resource type="Script" uid="uid://ci3eyarbwcmnq" path="res://code/draggable_element.gd" id="1_sumhv"]
+[ext_resource type="AudioStream" uid="uid://mnl0g2l2fpel" path="res://sound/jumpOld.mp3" id="2_rqrll"]
+[ext_resource type="Script" uid="uid://sddm75vpmnis" path="res://code/grenade_handler.gd" id="3_hcva3"]
+[ext_resource type="PackedScene" uid="uid://curv6j64grcnd" path="res://objects/fx/explosion.tscn" id="5_sn8qw"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sumhv"]
+rough = true
+bounce = 0.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hcva3"]
+radius = 192.0
+
+[node name="Grenade" type="RigidBody2D" unique_id=303831393]
+mass = 20.0
+physics_material_override = SubResource("PhysicsMaterial_sumhv")
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_sumhv")
+sounds = [ExtResource("2_rqrll")]
+
+[node name="GrenadeHandler" type="Node" parent="." unique_id=268628305]
+script = ExtResource("3_hcva3")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1184327577]
+texture = ExtResource("1_j5x8q")
+
+[node name="Collision" type="CollisionPolygon2D" parent="." unique_id=1932306787]
+polygon = PackedVector2Array(-8, -2, -12, 8, -10, 15, -2, 17, 6, 14, 11, 12, 12, 5, 10, -4, 13, -9, 6, -16, -6, -17, -9, -13, -5, -10)
+
+[node name="BlastArea" type="Area2D" parent="." unique_id=2117649333]
+
+[node name="Collision" type="CollisionShape2D" parent="BlastArea" unique_id=1941738542]
+shape = SubResource("CircleShape2D_hcva3")
+
+[node name="MouseArea" type="Area2D" parent="." unique_id=560307993]
+
+[node name="Collision" type="CollisionPolygon2D" parent="MouseArea" unique_id=842726029]
+polygon = PackedVector2Array(-8, -2, -12, 8, -10, 15, -2, 17, 6, 14, 11, 12, 12, 5, 10, -4, 13, -9, 6, -16, -6, -17, -9, -13, -5, -10)
+
+[node name="Explosion" parent="." unique_id=208789511 instance=ExtResource("5_sn8qw")]

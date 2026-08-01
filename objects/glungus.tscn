@@ -1,0 +1,186 @@
+[gd_scene format=3 uid="uid://cla6utl3emwte"]
+
+[ext_resource type="Texture2D" uid="uid://imgfd2ql7rga" path="res://sprites/glungus/body.png" id="1_4atcl"]
+[ext_resource type="Script" uid="uid://ci3eyarbwcmnq" path="res://code/draggable_element.gd" id="1_lnfb1"]
+[ext_resource type="Texture2D" uid="uid://cj1gh30b1wxs3" path="res://sprites/glungus/limb.png" id="2_r0fwj"]
+[ext_resource type="Texture2D" uid="uid://dl4tk7gsse4hk" path="res://sprites/glungus/foot.png" id="3_00nv2"]
+[ext_resource type="Texture2D" uid="uid://dgu6esc3guu0m" path="res://sprites/glungus/hand.png" id="4_54ygf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r0fwj"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vhao2"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_00nv2"]
+size = Vector2(3, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lnfb1"]
+size = Vector2(7, 7)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aoymd"]
+size = Vector2(7, 19.000002)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_54ygf"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1niwr"]
+size = Vector2(12, 18)
+
+[node name="Glungus" type="RigidBody2D" unique_id=1667828640]
+mass = 4.0
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_lnfb1")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=539087178]
+texture = ExtResource("1_4atcl")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1537203580]
+shape = SubResource("RectangleShape2D_r0fwj")
+
+[node name="MouseArea" type="Area2D" parent="." unique_id=117631519]
+
+[node name="Collision" type="CollisionShape2D" parent="MouseArea" unique_id=2033795394]
+shape = SubResource("RectangleShape2D_vhao2")
+
+[node name="Joints" type="Node2D" parent="." unique_id=126740407]
+
+[node name="Arm1Joint" type="PinJoint2D" parent="Joints" unique_id=1982432458]
+position = Vector2(-32, 24)
+node_a = NodePath("../..")
+node_b = NodePath("../../Arm1")
+angular_limit_upper = 3.1415927
+
+[node name="Arm2Joint" type="PinJoint2D" parent="Joints" unique_id=1396258400]
+position = Vector2(32, 24)
+node_a = NodePath("../..")
+node_b = NodePath("../../Arm2")
+angular_limit_lower = -3.1415927
+
+[node name="Leg1Joint" type="PinJoint2D" parent="Joints" unique_id=1586184286]
+position = Vector2(-12, 32)
+node_a = NodePath("../..")
+node_b = NodePath("../../Leg1")
+
+[node name="Leg2Joint" type="PinJoint2D" parent="Joints" unique_id=1201920604]
+position = Vector2(12, 32)
+node_a = NodePath("../..")
+node_b = NodePath("../../Leg2")
+
+[node name="Arm1" type="RigidBody2D" parent="." unique_id=810477090]
+position = Vector2(-38, 24)
+rotation = 1.5707964
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_lnfb1")
+
+[node name="Sprite" type="Sprite2D" parent="Arm1" unique_id=1221568458]
+scale = Vector2(1, 0.75)
+texture = ExtResource("2_r0fwj")
+
+[node name="Collision" type="CollisionShape2D" parent="Arm1" unique_id=126902365]
+shape = SubResource("RectangleShape2D_00nv2")
+
+[node name="Sprite2" type="Sprite2D" parent="Arm1" unique_id=26709097]
+position = Vector2(0, 9.5)
+rotation = -1.5707964
+texture = ExtResource("4_54ygf")
+
+[node name="Collision2" type="CollisionShape2D" parent="Arm1" unique_id=435761400]
+position = Vector2(0, 9.5)
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_lnfb1")
+
+[node name="MouseArea" type="Area2D" parent="Arm1" unique_id=1568616739]
+position = Vector2(0, 3.5)
+
+[node name="Collision" type="CollisionShape2D" parent="Arm1/MouseArea" unique_id=1684266125]
+shape = SubResource("RectangleShape2D_aoymd")
+
+[node name="Arm2" type="RigidBody2D" parent="." unique_id=1773198654]
+position = Vector2(38, 24)
+rotation = 1.5707964
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_lnfb1")
+
+[node name="Sprite" type="Sprite2D" parent="Arm2" unique_id=766439715]
+scale = Vector2(1, 0.75)
+texture = ExtResource("2_r0fwj")
+
+[node name="Collision" type="CollisionShape2D" parent="Arm2" unique_id=1923134167]
+shape = SubResource("RectangleShape2D_00nv2")
+
+[node name="Sprite2" type="Sprite2D" parent="Arm2" unique_id=758085193]
+position = Vector2(0, -9.5)
+rotation = -1.5707964
+texture = ExtResource("4_54ygf")
+
+[node name="Collision2" type="CollisionShape2D" parent="Arm2" unique_id=1724306085]
+position = Vector2(0, -9.5)
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_lnfb1")
+
+[node name="MouseArea" type="Area2D" parent="Arm2" unique_id=466499033]
+position = Vector2(0, -3.5)
+
+[node name="Collision" type="CollisionShape2D" parent="Arm2/MouseArea" unique_id=831739253]
+shape = SubResource("RectangleShape2D_aoymd")
+
+[node name="Leg1" type="RigidBody2D" parent="." unique_id=1900273465]
+position = Vector2(-12, 38)
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_lnfb1")
+
+[node name="Sprite" type="Sprite2D" parent="Leg1" unique_id=912119464]
+scale = Vector2(1, 0.75)
+texture = ExtResource("2_r0fwj")
+
+[node name="Collision" type="CollisionShape2D" parent="Leg1" unique_id=578778604]
+shape = SubResource("RectangleShape2D_00nv2")
+
+[node name="Sprite2" type="Sprite2D" parent="Leg1" unique_id=21478833]
+position = Vector2(-4.5, 9)
+texture = ExtResource("3_00nv2")
+
+[node name="Collision2" type="CollisionShape2D" parent="Leg1" unique_id=1848036344]
+position = Vector2(-4.5, 9)
+shape = SubResource("RectangleShape2D_54ygf")
+
+[node name="MouseArea" type="Area2D" parent="Leg1" unique_id=493297003]
+position = Vector2(12, -38)
+
+[node name="Collision" type="CollisionShape2D" parent="Leg1/MouseArea" unique_id=1033384485]
+position = Vector2(-16.5, 41)
+shape = SubResource("RectangleShape2D_1niwr")
+
+[node name="Leg2" type="RigidBody2D" parent="." unique_id=508587455]
+position = Vector2(12, 38)
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_lnfb1")
+
+[node name="Sprite" type="Sprite2D" parent="Leg2" unique_id=1973327342]
+scale = Vector2(1, 0.75)
+texture = ExtResource("2_r0fwj")
+
+[node name="Collision" type="CollisionShape2D" parent="Leg2" unique_id=608303308]
+shape = SubResource("RectangleShape2D_00nv2")
+
+[node name="Sprite2" type="Sprite2D" parent="Leg2" unique_id=1829517760]
+position = Vector2(4.5, 9)
+texture = ExtResource("3_00nv2")
+flip_h = true
+
+[node name="Collision2" type="CollisionShape2D" parent="Leg2" unique_id=816645274]
+position = Vector2(4.5, 9)
+shape = SubResource("RectangleShape2D_54ygf")
+
+[node name="MouseArea" type="Area2D" parent="Leg2" unique_id=754430878]
+position = Vector2(21, -38)
+
+[node name="Collision" type="CollisionShape2D" parent="Leg2/MouseArea" unique_id=1772227589]
+position = Vector2(-16.5, 41)
+shape = SubResource("RectangleShape2D_1niwr")

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://crdrcmbej8801"]
+
+[ext_resource type="Script" uid="uid://baa6yr11l03ub" path="res://code/sawblade.gd" id="1_uxxyn"]
+[ext_resource type="Texture2D" uid="uid://i4pbv4pvogud" path="res://sprites/tools/sawblade.png" id="2_1mq0a"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sga2i"]
+radius = 48.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4n1qp"]
+radius = 64.0
+
+[node name="Sawblade" type="StaticBody2D" unique_id=1883547852]
+script = ExtResource("1_uxxyn")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=839573813]
+texture = ExtResource("2_1mq0a")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=2118225745]
+shape = SubResource("CircleShape2D_sga2i")
+
+[node name="GlungArea" type="Area2D" parent="." unique_id=1547090319]
+
+[node name="Collision" type="CollisionShape2D" parent="GlungArea" unique_id=364022316]
+shape = SubResource("CircleShape2D_4n1qp")

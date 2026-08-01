@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://46wji5kgi61p"]
+
+[ext_resource type="Texture2D" uid="uid://7e7mn7uvhjmy" path="res://sprites/spawnCircle.png" id="1_fpar3"]
+[ext_resource type="Script" uid="uid://du0tk3pc2lh3l" path="res://code/spawn_circle.gd" id="1_fwvyy"]
+
+[sub_resource type="Animation" id="Animation_fwvyy"]
+resource_name = "Expand"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(2, 2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1fat0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f83sa"]
+_data = {
+&"Expand": SubResource("Animation_fwvyy"),
+&"RESET": SubResource("Animation_1fat0")
+}
+
+[node name="SpawnCircle" type="Node2D" unique_id=865236190]
+process_mode = 1
+script = ExtResource("1_fwvyy")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1536905123]
+texture = ExtResource("1_fpar3")
+
+[node name="Animator" type="AnimationPlayer" parent="." unique_id=1583409851]
+libraries/ = SubResource("AnimationLibrary_f83sa")
+
+[connection signal="animation_finished" from="Animator" to="." method="_on_animator_animation_finished"]
